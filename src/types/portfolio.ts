@@ -15,8 +15,7 @@ export interface Project {
 export interface Skill {
   name: string;
   category: string;
-  symbol: string;
-  color: string;
+  logo: string;
 }
 
 export interface ContactFormData {

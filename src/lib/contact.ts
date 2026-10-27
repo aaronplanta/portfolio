@@ -15,7 +15,7 @@ export function validateContact(values: ContactFormData): ContactErrors {
   return errors;
 }
 
-export function buildContactMailto(values: ContactFormData, recipient: string): string {
+function buildContactDraft(values: ContactFormData) {
   const name = values.name.trim();
   const company = values.company.trim();
   const subject = company ? `Opportunity at ${company} — ${name}` : `Let's connect — ${name}`;
@@ -27,5 +27,17 @@ export function buildContactMailto(values: ContactFormData, recipient: string): 
     values.message.trim(),
   ].join("\n");
 
+  return { subject, body };
+}
+
+export function buildContactMailto(values: ContactFormData, recipient: string): string {
+  const { subject, body } = buildContactDraft(values);
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function buildContactGmail(values: ContactFormData, recipient: string): string {
+  const { subject, body } = buildContactDraft(values);
+  const url = new URL("https://mail.google.com/mail/");
+  url.search = new URLSearchParams({ view: "cm", fs: "1", to: recipient, su: subject, body }).toString();
+  return url.toString();
 }

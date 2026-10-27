@@ -42,6 +42,7 @@ svg { flex-shrink: 0; }
 .status-dot { position: relative; display: inline-block; flex-shrink: 0; width: 6px; height: 6px; background: var(--color-accent); border-radius: 50%; box-shadow: 0 0 0 4px #60e6d110; }
 .hero-copy h1 { font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; line-height: 1.12; letter-spacing: -3.5px; }
 .hero-accent { color: var(--color-accent); }
+.hero-learn { color: #9acbff; }
 .hero-description { max-width: 420px; margin-top: 26px; font-size: 15px; line-height: 1.85; color: var(--color-muted); }
 .button-primary { display: inline-flex; align-items: center; gap: 24px; min-height: 48px; padding: 13px 20px; border: 1px solid transparent; border-radius: 6px; background: var(--color-accent); color: #09201c; font-size: 13px; font-weight: 650; transition: background 160ms, transform 160ms, box-shadow 160ms; }
 .button-primary:hover { background: #88f2e1; box-shadow: 0 5px 24px #60e6d116; transform: translateY(-2px); }
@@ -81,8 +82,7 @@ svg { flex-shrink: 0; }
 .skill-item > div { min-width: 0; }
 .skill-item:nth-child(4n) { border-right: 0; }
 .skill-item:nth-child(n + 5) { border-bottom: 0; }
-.skill-symbol { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; font-family: var(--font-mono); font-size: 21px; font-weight: 650; letter-spacing: -1.7px; }
-.skill-react { font-family: Arial, sans-serif; font-size: 38px; font-weight: 400; }
+.skill-logo { flex-shrink: 0; width: 38px; height: 38px; object-fit: contain; }
 .stack-note { display: flex; align-items: center; gap: 9px; margin-top: 23px; font-size: 11px; color: var(--color-muted); }
 .stack-note-line { flex: 1; height: 1px; margin-left: 10px; background: #ffffff0b; }
 .projects-section { border-block: 1px solid #ffffff0c; background: #0e1216; }
@@ -157,8 +157,7 @@ svg { flex-shrink: 0; }
   .skill-item:nth-child(n) { border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
   .skill-item:nth-child(2n) { border-right: 0; }
   .skill-item:nth-child(n + 7) { border-bottom: 0; }
-  .skill-symbol { width: 30px; font-size: 19px; }
-  .skill-react { font-size: 32px; }
+  .skill-logo { width: 30px; height: 30px; }
   .skill-item h3 { font-size: 12px; }
   .skill-item p { font-size: 10px; }
   .project-body { padding: 24px; }
@@ -180,7 +179,7 @@ svg { flex-shrink: 0; }
   .line-number { width: 20px; margin-right: 5px; font-size: 7px; }
   .skill-item { padding: 15px 8px; gap: 5px; }
   .skill-item p { font-size: 9px; }
-  .skill-symbol { width: 25px; }
+  .skill-logo { width: 25px; height: 25px; }
   .contact-form { padding: 18px; }
   .contact-copy h2 { font-size: 37px; }
 }
