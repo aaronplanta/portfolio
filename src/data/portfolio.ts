@@ -4,7 +4,7 @@ import type { Project, Skill } from "@/types/portfolio";
 export const profile = {
   name: "Aaron",
   title: "Application Developer",
-  email: "aaron@example.com",
+  email: "aaronnplanta@gmail.com",
   availability: "Open to opportunities",
 };
 
@@ -53,12 +53,12 @@ export const projects: readonly Project[] = [
 ];
 
 export const skills: readonly Skill[] = [
-  { name: "TypeScript", category: "Type-safe by default", symbol: "TS", color: "#73b7ff" },
-  { name: "React", category: "Interfaces that flow", symbol: "⚛", color: "#6de0f5" },
-  { name: "Next.js", category: "From idea to production", symbol: "N", color: "#eceef2" },
-  { name: "Node.js", category: "Beyond the browser", symbol: "JS", color: "#91ce81" },
-  { name: "Python", category: "A little automation", symbol: "Py", color: "#eacb70" },
-  { name: "AWS", category: "Built for the cloud", symbol: "aws", color: "#f3b86a" },
-  { name: "PostgreSQL", category: "Data with structure", symbol: "Pg", color: "#9cbae4" },
-  { name: "Tailwind CSS", category: "Details, done right", symbol: "≈", color: "#73dfe2" },
+  { name: "TypeScript", category: "Type-safe by default", logo: "/logos/typescript.png" },
+  { name: "React", category: "Interfaces that flow", logo: "/logos/react.png" },
+  { name: "Next.js", category: "From idea to production", logo: "/logos/nextjs.png" },
+  { name: "FastAPI", category: "Beyond the browser", logo: "/logos/fastapi.png" },
+  { name: "Python", category: "A little automation", logo: "/logos/python.png" },
+  { name: "AWS", category: "Built for the cloud", logo: "/logos/aws.png" },
+  { name: "MySQL", category: "Data with structure", logo: "/logos/mysql.png" },
+  { name: "Tailwind CSS", category: "Details, done right", logo: "/logos/tailwindcss.png" },
 ];

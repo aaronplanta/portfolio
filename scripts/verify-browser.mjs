@@ -57,10 +57,30 @@ try {
   await page.getByLabel("Email", { exact: false }).fill("jordan+jobs@example.com");
   await page.getByLabel("Company", { exact: false }).fill("R&D Studio");
   await page.getByLabel("Message", { exact: false }).fill("Let’s discuss a developer role & your next project.");
+  // Stop at the webmail boundary: verify the draft without signing in or sending email.
+  await context.route("https://mail.google.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Email draft test</title>" }));
+  const originalUrl = page.url();
+  const draftTabPromise = context.waitForEvent("page");
   await page.getByRole("button", { name: "Let’s connect" }).click();
-  assert.match(await page.getByRole("status").innerText(), /Send it from your email app/);
+  const draftTab = await draftTabPromise;
+  await draftTab.waitForLoadState("domcontentloaded");
+  const draftUrl = new URL(draftTab.url());
+  assert.equal(draftUrl.origin, "https://mail.google.com");
+  assert.equal(draftUrl.searchParams.get("to"), await page.locator(".contact-email").getAttribute("href").then((href) => href.replace("mailto:", "")));
+  assert.equal(draftUrl.searchParams.get("su"), "Opportunity at R&D Studio — Jordan Lee");
+  assert.equal(draftUrl.searchParams.get("body"), "Name: Jordan Lee\nEmail: jordan+jobs@example.com\nCompany: R&D Studio\n\nLet’s discuss a developer role & your next project.");
+  assert.equal(await draftTab.evaluate(() => window.opener), null);
+  assert.equal(page.url(), originalUrl);
+  await draftTab.close();
+  assert.match(await page.getByRole("status").innerText(), /Send it from Gmail/);
+  const retry = page.getByRole("link", { name: "open Gmail again" });
+  assert.equal(await retry.getAttribute("href"), draftUrl.href);
+  assert.equal(await retry.getAttribute("target"), "_blank");
+  const fallback = new URL(await page.getByRole("link", { name: "use your email app" }).getAttribute("href"));
+  assert.equal(fallback.protocol, "mailto:");
+  assert.equal(fallback.searchParams.get("body"), draftUrl.searchParams.get("body"));
   assert.equal(await page.getByLabel("Message", { exact: false }).inputValue(), "Let’s discuss a developer role & your next project.");
-  console.log("PASS: form reports errors, focuses invalid input, and retains text after email handoff");
+  console.log("PASS: form validates, opens a prefilled webmail tab with no opener, and preserves the form with retry and email-app fallbacks");
 
   const mobileAudit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   assert.deepEqual(mobileAudit.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map((node) => ({ target: node.target, summary: node.failureSummary })) })), []);

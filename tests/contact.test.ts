@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildContactMailto, validateContact } from "../src/lib/contact.ts";
+import { buildContactGmail, buildContactMailto, validateContact } from "../src/lib/contact.ts";
 import type { ContactFormData } from "../src/types/portfolio.ts";
 
 const valid: ContactFormData = {
@@ -45,4 +45,19 @@ test("email draft uses a useful subject when company is omitted", () => {
   const parsed = new URL(buildContactMailto({ ...valid, company: " " }, "hello@example.com"));
   assert.equal(parsed.searchParams.get("subject"), "Let's connect — Jordan Lee");
   assert.ok(!parsed.searchParams.get("body")?.includes("Company:"));
+});
+
+test("webmail draft preserves the recipient, unicode, and reserved characters", () => {
+  const parsed = new URL(buildContactGmail({
+    name: " Zoë & Lee ",
+    email: " zoe+jobs@example.com ",
+    company: " R&D #1 ",
+    message: " Hello Aaron!\nBudget: 100% & flexible?\nbcc=unwanted@example.com ",
+  }, "hello@example.com"));
+  assert.equal(parsed.origin, "https://mail.google.com");
+  assert.equal(parsed.searchParams.get("view"), "cm");
+  assert.equal(parsed.searchParams.get("to"), "hello@example.com");
+  assert.equal(parsed.searchParams.get("su"), "Opportunity at R&D #1 — Zoë & Lee");
+  assert.equal(parsed.searchParams.get("body"), "Name: Zoë & Lee\nEmail: zoe+jobs@example.com\nCompany: R&D #1\n\nHello Aaron!\nBudget: 100% & flexible?\nbcc=unwanted@example.com");
+  assert.equal(parsed.searchParams.has("bcc"), false);
 });
