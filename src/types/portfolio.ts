@@ -5,6 +5,8 @@ export interface Project {
   category: string;
   description: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
   technologies: readonly string[];
   liveUrl: string;
