@@ -41,13 +41,13 @@ export default function Home() {
         <section id="projects" className="section-block projects-section" aria-labelledby="projects-heading">
           <div className="page-shell">
             <div className="section-heading">
-              <div><p className="section-label"><span>02 /</span> SELECTED PROJECTS</p><h2 id="projects-heading">Ideas, brought to life<span className="text-accent">.</span></h2></div>
+              <div><p className="section-label"><span>02 /</span> PROJECTS</p><h2 id="projects-heading">Ideas, brought to life<span className="text-accent">.</span></h2></div>
               <p className="section-description">A few things I've built along the way.<br className="hidden lg:block" />Each one a chance to learn something new.</p>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
                 <article key={project.id} className={`project-card project-${project.accent}`} aria-labelledby={`${project.id}-title`}>
-                  <div className="project-image"><Image src={project.image} alt={project.imageAlt} width={720} height={460} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 45vw, 380px" /><span className="project-number">{project.number}</span></div>
+                  <div className="project-image"><Image src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 45vw, 380px" /><span className="project-number">{project.number}</span></div>
                   <div className="project-body"><p className="project-category">{project.category}</p><h3 id={`${project.id}-title`} className="mt-2 text-2xl font-semibold tracking-tight">{project.title}</h3><p className="project-description">{project.description}</p><ul className="flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>{project.technologies.map((technology) => <li key={technology} className="tech-badge">{technology}</li>)}</ul><div className="project-links"><a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live demo (opens in a new tab)`}>Live demo <ArrowUpRight size={16} aria-hidden="true" /></a><a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub repository (opens in a new tab)`}><Github size={15} aria-hidden="true" /> Source</a></div></div>
                 </article>
               ))}
