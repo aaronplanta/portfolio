@@ -110,6 +110,7 @@ svg { flex-shrink: 0; }
 .project-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font-size: 11px; color: #c6d0d9; transition: color 160ms; }
 .project-links a:first-child { color: #cbefe7; }
 .project-links a:hover { color: var(--color-accent); }
+.project-links button:disabled { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 11px; color: #a3adb8; opacity: 0.55; cursor: not-allowed; }
 .project-disclosure { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 25px; color: #97a4af; font-size: 10px; line-height: 1.7; }
 .contact-section { display: grid; grid-template-columns: 0.95fr 1fr; align-items: center; gap: 105px; padding-block: 100px; }
 .contact-copy h2 { font-size: clamp(36px, 4vw, 51px); font-weight: 550; line-height: 1.15; letter-spacing: -2px; }
