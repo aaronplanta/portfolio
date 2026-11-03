@@ -94,6 +94,8 @@ svg { flex-shrink: 0; }
 .project-violet .project-image::before { width: 34%; top: auto; right: auto; bottom: -18%; left: -6%; border: 18px solid #e8dac52e; background: transparent; }
 .project-peach .project-image { --project-tilt: -2deg; --project-frame: #fff; background-color: #63989e; background-image: linear-gradient(#d2f0ee30 1px, transparent 1px), linear-gradient(90deg, #d2f0ee30 1px, transparent 1px); background-size: 12.5px 12.5px; }
 .project-peach .project-image::before { content: none; }
+.project-sage .project-image { --project-tilt: 2deg; --project-frame: #181918; background-color: #657263; background-image: radial-gradient(circle, #dff0df40 1px, transparent 1px); background-size: 12px 12px; }
+.project-sage .project-image::before { background: #dff0df26; }
 .project-image img { position: absolute; width: 82%; height: 80%; object-fit: cover; object-position: center; background: var(--project-frame); border-radius: 5px; box-shadow: 0 6px 16px #00000038; transform: rotate(var(--project-tilt)); transition: transform 350ms; }
 .project-card:hover .project-image img { transform: rotate(var(--project-tilt)) scale(1.035); }
 .project-number { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid #ffffff22; border-radius: 5px; background: #0b1014ba; font-family: var(--font-mono); font-size: 10px; color: #d9e4e3; }
@@ -101,6 +103,7 @@ svg { flex-shrink: 0; }
 .project-category { color: var(--color-accent); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase; }
 .project-violet .project-category { color: #c5b4f2; }
 .project-peach .project-category { color: #efbea0; }
+.project-sage .project-category { color: #c4d9b0; }
 .project-description { flex: 1; margin-block: 13px 22px; color: #a3adb8; font-size: 13px; line-height: 1.85; }
 .tech-badge { padding: 4px 8px; border: 1px solid #303840; border-radius: 4px; color: #b5c0ca; font-family: var(--font-mono); font-size: 9px; background: #1b2229; }
 .project-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 23px; padding-top: 11px; border-top: 1px solid #293038; }

@@ -11,7 +11,7 @@ export interface Project {
   technologies: readonly string[];
   liveUrl: string;
   repositoryUrl: string;
-  accent: "mint" | "violet" | "peach";
+  accent: "mint" | "violet" | "peach" | "sage";
 }
 
 export interface Skill {

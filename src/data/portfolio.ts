@@ -14,7 +14,7 @@ export const profile = {
 // These are illustrative projects, not claims of authorship or contribution.
 export const projects: readonly Project[] = [
   {
-    id: "drboom",
+    id: "dr-boom",
     number: "01",
     title: "Dr. Boom",
     category: "Interactive 2D Experience",
@@ -29,7 +29,7 @@ export const projects: readonly Project[] = [
     accent: "mint",
   },
   {
-    id: "patfabrics",
+    id: "pat-fabrics",
     number: "02",
     title: "PAT Fabrics",
     category: "Business Website Concept",
@@ -57,6 +57,21 @@ export const projects: readonly Project[] = [
     liveUrl: "",
     repositoryUrl: "https://github.com/aaronplanta/full-stack-training",
     accent: "peach",
+  },
+  {
+    id: "college-portfolio",
+    number: "04",
+    title: "College Portfolio",
+    category: "Personal Website",
+    description: "A personal portfolio built during college with HTML, CSS, and JavaScript to introduce myself and share my projects as an aspiring developer.",
+    image: "/projects/college-portfolio.png",
+    imageWidth: 1440,
+    imageHeight: 1024,
+    imageAlt: "Full Stack Build landing page.",
+    technologies: ["JavaScript, CSS, HTML"],
+    liveUrl: "https://aaronplanta.github.io/college-portfolio/",
+    repositoryUrl: "https://github.com/aaronplanta/college-portfolio",
+    accent: "sage",
   },
 ];
 
