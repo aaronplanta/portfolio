@@ -1,6 +1,11 @@
 import type { Project, Skill } from "@/types/portfolio";
 import drBoomImage from "../../public/projects/dr-boom.png";
 import patFabricsImage from "../../public/projects/pat-fabrics.png";
+import fullStackBuildImage from "../../public/projects/full-stack-build.png";
+import collegePortfolioImage from "../../public/projects/college-portfolio.png";
+
+const basePath =
+  process.env.NODE_ENV === "production" ? "/portfolio" : "";
 
 // Replace these sample details with your own before publishing.
 export const profile = {
@@ -49,9 +54,9 @@ export const projects: readonly Project[] = [
     title: "Full Stack Build",
     category: "End-to-End Build",
     description: "An ongoing full-stack project that uses web scraping to gather movie listings and event ticket information in the Philippines.",
-    image: "/projects/full-stack-build.png",
-    imageWidth: 1440,
-    imageHeight: 1024,
+    image: fullStackBuildImage.src,
+    imageWidth: fullStackBuildImage.width,
+    imageHeight: fullStackBuildImage.height,
     imageAlt: "Full Stack Build landing page.",
     technologies: ["TypeScript", "FastAPI", "Playwright"],
     liveUrl: "",
@@ -64,9 +69,9 @@ export const projects: readonly Project[] = [
     title: "College Portfolio",
     category: "Personal Website",
     description: "A personal portfolio built during college with HTML, CSS, and JavaScript to introduce myself and share my projects as an aspiring developer.",
-    image: "/projects/college-portfolio.png",
-    imageWidth: 1440,
-    imageHeight: 1024,
+    image: collegePortfolioImage.src,
+    imageWidth: collegePortfolioImage.width,
+    imageHeight: collegePortfolioImage.height,
     imageAlt: "Full Stack Build landing page.",
     technologies: ["JavaScript, CSS, HTML"],
     liveUrl: "https://aaronplanta.github.io/college-portfolio/",
@@ -76,12 +81,12 @@ export const projects: readonly Project[] = [
 ];
 
 export const skills: readonly Skill[] = [
-  { name: "TypeScript", category: "Type-safe by default", logo: "/logos/typescript.png" },
-  { name: "React", category: "Interfaces that flow", logo: "/logos/react.png" },
-  { name: "Next.js", category: "From idea to production", logo: "/logos/nextjs.png" },
-  { name: "FastAPI", category: "Beyond the browser", logo: "/logos/fastapi.png" },
-  { name: "Python", category: "A little automation", logo: "/logos/python.png" },
-  { name: "AWS", category: "Built for the cloud", logo: "/logos/aws.png" },
-  { name: "MySQL", category: "Data with structure", logo: "/logos/mysql.png" },
-  { name: "Tailwind CSS", category: "Details, done right", logo: "/logos/tailwindcss.png" },
+  { name: "TypeScript", category: "Type-safe by default", logo: `${basePath}/logos/typescript.png` },
+  { name: "React", category: "Interfaces that flow", logo: `${basePath}/logos/react.png` },
+  { name: "Next.js", category: "From idea to production", logo: `${basePath}/logos/nextjs.png` },
+  { name: "FastAPI", category: "Beyond the browser", logo: `${basePath}/logos/fastapi.png` },
+  { name: "Python", category: "A little automation", logo: `${basePath}/logos/python.png` },
+  { name: "AWS", category: "Built for the cloud", logo: `${basePath}/logos/aws.png` },
+  { name: "MySQL", category: "Data with structure", logo: `${basePath}/logos/mysql.png` },
+  { name: "Tailwind CSS", category: "Details, done right", logo: `${basePath}/logos/tailwindcss.png` },
 ];
